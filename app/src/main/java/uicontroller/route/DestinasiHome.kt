@@ -1,4 +1,8 @@
 package uicontroller.route
 
-object DestinasiHome {
+import com.example.localrestapi.R
+
+object DestinasiHome : DestinasiNavigasi {
+    override val route = "home"
+    override val titleRes = R.string.app_name
 }

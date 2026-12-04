@@ -2,6 +2,8 @@ package modeldata
 
 import kotlinx.serialization.Serializable
 import viewmodel.DetailsSiswa
+import viewmodel.UIStateSiswa
+import viewmodel.toDetailsSiswa
 
 @Serializable
 data class DataSiswa(
@@ -27,4 +29,9 @@ fun DetailSiswa.toDataSiswa(): DataSiswa = DataSiswa(
     nama = nama,
     alamat = alamat,
     telpon = telpon
+)
+
+fun DataSiswa.toUiStateSiswa(isEntryValid: Boolean = false): UIStateSiswa = UIStateSiswa(
+    detailsSiswa = this.toDetailsSiswa(),
+    isEntryValid = isEntryValid
 )
